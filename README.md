@@ -6,7 +6,7 @@ This skill makes any Claude (or other skill-capable agent) use the
 [SyncMetrics](https://syncmetrics.io) MCP server **correctly on the first attempt**:
 the right tool for each question, proper date-range comparisons, honest attribution
 caveats, sample-size discipline, confirm-before-write safety, and decision-ready
-report formatting — distilled from SyncMetrics' 106 tools and 88+ recipes.
+report formatting — distilled from SyncMetrics' tools and 88+ recipes.
 
 **Without the skill:** the AI guesses tool order, mixes attribution models, and needs
 several prompt iterations. **With it:** one prompt, first-attempt-correct analysis.
@@ -56,14 +56,15 @@ More: [88+ ready-made recipes](https://syncmetrics.io/docs/recipes/).
 
 ## What's in the skill
 
-- **Tool-selection map** — which of the 106 tools answers which question (cross-platform
+- **Tool-selection map** — which tool answers which question (cross-platform
   overview first, custom reports with metric discovery, planner tools, exports).
 - **Analysis conventions** — explicit date windows, equal comparison periods, raw n next
   to every rate, LOW SAMPLE discipline, ad-platform vs GA4 vs Shopify attribution honesty.
-- **Write safety** — Google Ads actions and Sheets writes always show a plan and get an
-  explicit yes; new campaigns are created paused.
+- **Write safety** — SyncMetrics is not read-only: it can create, edit, turn on, pause and
+  delete campaigns and ads on Meta, TikTok and Google Ads. The skill makes the agent show a
+  plan and get an explicit yes first; new campaigns are created paused.
 - **Output standard** — tables + deltas + 3–5 ranked recommendations, with shareable
-  dashboard / Sheets export as the closing step.
+  dashboard link as the closing step.
 
 ## Also in this repo: Google Search Builder
 

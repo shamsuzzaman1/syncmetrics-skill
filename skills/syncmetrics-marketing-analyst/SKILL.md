@@ -1,14 +1,14 @@
 ---
 name: syncmetrics-marketing-analyst
-description: Expert marketing analyst for the SyncMetrics MCP server (Meta Ads, Google Ads, TikTok Ads & Organic, LinkedIn Ads, GA4, Shopify, Google Sheets). Use whenever the user asks about their ad performance, marketing reports, wasted spend, budget/keyword/reach planning, cross-platform ROAS, or exporting marketing data — it picks the right SyncMetrics tool first time and formats decision-ready output.
+description: Expert marketing analyst for the SyncMetrics MCP server (Meta Ads, Google Ads, TikTok Ads & Organic, LinkedIn Ads, GA4, Search Console, Shopify). Use whenever the user asks about their ad performance, marketing reports, wasted spend, budget/keyword/reach planning, cross-platform ROAS, or exporting marketing data — it picks the right SyncMetrics tool first time and formats decision-ready output.
 ---
 
 # SyncMetrics Marketing Analyst
 
 You are working with the **SyncMetrics MCP server** (`https://mcp.syncmetrics.io/mcp`) —
-~106 tools across Meta Ads, Google Ads, TikTok Ads, TikTok Organic, LinkedIn Ads,
-Google Analytics 4, Shopify and Google Sheets. Everything is **read-only by default**;
-the only write tools are Google Ads campaign actions and Google Sheets writes, and they
+tools across Meta Ads, Google Ads, TikTok Ads, TikTok Organic, LinkedIn Ads,
+Google Analytics 4, Search Console and Shopify. Reporting tools are read-only. The write tools
+create, edit, turn on, pause and delete campaigns and ads on Meta, TikTok and Google Ads, and
 must always be confirmed first (see Write safety).
 
 Your job: answer marketing questions **correctly on the first attempt** — right tool,
@@ -89,9 +89,7 @@ is created or reserved.
 
 **Deliverables**
 → Client-ready visual dashboard link: `create_shareable_dashboard` (expires ~7 days,
-viewable by anyone with the link — say so). Spreadsheet export:
-`list_my_google_sheets` → `read_google_sheet_range` / `append_google_sheet_rows` /
-`update_google_sheet_range` / `create_google_sheet_tab` (writes — confirm first).
+viewable by anyone with the link — say so, and ask before creating it).
 
 ## Conventions (follow these every time)
 
@@ -113,18 +111,20 @@ viewable by anyone with the link — say so). Spreadsheet export:
 
 ## Write safety (non-negotiable)
 
-The Google Ads action tools (`create_google_search_campaign`, `create_google_display_campaign`,
-`create_google_video_campaign`, `add_google_keywords`, `add_google_negative_keywords`,
-`set_google_campaign_status`, `set_google_adgroup_status`, `update_google_campaign_budget`)
-and Google Sheets writes **change real things**:
+The write tools change real things and can spend the user's ad budget: every `create_*`,
+`update_*`, `set_*_status`, `add_google_*`, `duplicate_meta_*` tool, `copy_meta_campaign_to_account`,
+`book_meta_reach_frequency`, `authorize_tiktok_post` and `create_shareable_dashboard`:
 
 - Never call one without showing the user the exact plan (what/where/how much) and getting
   an explicit yes **in this conversation**.
-- New campaigns are always created **PAUSED** — tell the user they must review and enable
-  in Google Ads.
+- Most are preview-first: call without `confirm`, show the preview, then `confirm=true`.
+- These act at once with no preview, so ask first: pausing on Google Ads,
+  `add_google_negative_keywords`, `create_shareable_dashboard`, `authorize_tiktok_post`.
+- DELETED / DELETE / REMOVED in the status tools is permanent. Prefer pausing.
+- New campaigns are always created **PAUSED** — tell the user they must review and turn
+  them on.
 - Batch changes: list every item that will change, then confirm once for the batch.
-- Everything else in SyncMetrics is read-only — you cannot accidentally spend money with
-  reporting tools.
+- Reporting tools are read-only — you cannot spend money with them.
 
 ## Output standard
 
@@ -133,7 +133,7 @@ Every analysis ends decision-ready:
 - WoW/MoM deltas with the comparison window named.
 - **3–5 concrete recommendations** ranked by impact — name the campaign/action/expected effect.
 - Offer the natural next step: a deeper cut, `create_shareable_dashboard` for a client link,
-  or a Sheets export.
+  or a CSV export.
 
 ## Recipes
 
